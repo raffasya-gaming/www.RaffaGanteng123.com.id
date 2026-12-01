@@ -1,0 +1,534 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raffasya Web</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    color-scheme: dark;
+    --bg: #050505;
+    --glass: rgba(255,255,255,.045);
+    --border: rgba(255,255,255,.12);
+    --white: #f5f5f5;
+    --muted: #888;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+    radial-gradient(ellipse at 50% 0%,
+    rgba(255,255,255,.09), transparent 55%),
+    radial-gradient(ellipse at 0% 70%,
+    rgba(255,255,255,.035), transparent 50%);
+}
+
+.container {
+    width: min(100% - 36px, 650px);
+    margin: auto;
+}
+
+/* HEADER */
+
+header {
+    text-align: center;
+    padding: 75px 10px 45px;
+}
+
+.logo {
+    font-size: 12px;
+    letter-spacing: 6px;
+    color: #888;
+    margin-bottom: 23px;
+}
+
+header h1 {
+    font-size: clamp(30px, 7vw, 53px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.15;
+    background: linear-gradient(
+        110deg,
+        #666,
+        #fff,
+        #777,
+        #fff,
+        #666
+    );
+    background-size: 250% auto;
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+    animation: shine 5s linear infinite;
+}
+
+@keyframes shine {
+    to { background-position: 250% center; }
+}
+
+.subtitle {
+    color: #888;
+    font-size: 13px;
+    margin-top: 17px;
+    letter-spacing: 1px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    50% { transform: translateY(-4px); }
+}
+
+/* GLASS CARD */
+
+.card {
+    position: relative;
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.075),
+        rgba(255,255,255,.018)
+    );
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 25px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 15px 45px rgba(0,0,0,.25);
+    transition: border-color .3s ease,
+                transform .3s ease;
+}
+
+.card:focus-within {
+    border-color: rgba(255,255,255,.3);
+}
+
+.number {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.question {
+    font-size: 17px;
+    font-weight: 650;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+/* INPUT */
+
+input[type="text"],
+textarea {
+    width: 100%;
+    background: rgba(255,255,255,.045);
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 12px;
+    padding: 15px;
+    color: white;
+    font-size: 14px;
+    outline: none;
+    transition: .3s;
+    font-family: inherit;
+}
+
+input:focus,
+textarea:focus {
+    border-color: rgba(255,255,255,.55);
+    background: rgba(255,255,255,.075);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 105px;
+}
+
+/* OPTIONS */
+
+.options {
+    display: grid;
+    gap: 10px;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,.10);
+    background: rgba(255,255,255,.025);
+    color: #bbb;
+    font-size: 14px;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.option:hover {
+    background: rgba(255,255,255,.09);
+    border-color: rgba(255,255,255,.3);
+}
+
+.option:has(input:checked) {
+    background: rgba(255,255,255,.12);
+    border-color: white;
+    color: white;
+}
+
+.option input {
+    accent-color: white;
+    width: 16px;
+    height: 16px;
+}
+
+/* RATING */
+
+.rating {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 7px;
+}
+
+.rate {
+    aspect-ratio: 1;
+    border: 1px solid rgba(255,255,255,.15);
+    background: rgba(255,255,255,.04);
+    color: #aaa;
+    border-radius: 9px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.rate:hover,
+.rate.active {
+    background: white;
+    color: black;
+    border-color: white;
+    transform: translateY(-3px);
+}
+
+.rate-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #777;
+    margin-top: 12px;
+}
+
+/* BUTTON */
+
+.submit {
+    width: 100%;
+    padding: 17px;
+    border: 1px solid white;
+    background: white;
+    color: black;
+    border-radius: 13px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.submit:hover {
+    background: #ccc;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(255,255,255,.1);
+}
+
+.note {
+    text-align: center;
+    color: #666;
+    font-size: 11px;
+    margin-top: 16px;
+    line-height: 1.7;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 10px 45px;
+    color: #555;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+@media(max-width:450px) {
+    .card { padding: 21px; }
+    .question { font-size: 16px; }
+    .rating { gap: 5px; }
+    .rate { font-size: 12px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="container">
+    <div class="logo">RAFFASYA PRESENTS</div>
+
+    <h1>SELAMAT DATANG<br>
+    DI RAFFASYA WEB</h1>
+
+    <p class="subtitle">
+        YOUR OPINION MATTERS. BE HONEST.
+    </p>
+</header>
+
+<main class="container">
+
+<form id="survey">
+
+    <!-- PERTANYAAN 1 -->
+    <section class="card">
+        <div class="number">QUESTION — 01</div>
+        <div class="question">
+            Bagaimana perasaan Anda kalau Raffa ada di grup ini?
+        </div>
+        <textarea name="q1"
+        placeholder="Ceritakan perasaan Anda di sini..."
+        required></textarea>
+    </section>
+
+    <!-- PERTANYAAN 2 -->
+    <section class="card">
+        <div class="number">QUESTION — 02</div>
+        <div class="question">
+            Apakah kalian merasa terganggu kalau Raffa ada di grup ini?
+        </div>
+
+        <div class="options">
+            <label class="option">
+                <input type="radio" name="q2"
+                value="Tidak terganggu sama sekali" required>
+                Tidak terganggu sama sekali
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q2"
+                value="Biasa saja">
+                Biasa saja
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q2"
+                value="Sedikit terganggu">
+                Sedikit terganggu
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q2"
+                value="Sangat terganggu">
+                Sangat terganggu
+            </label>
+        </div>
+    </section>
+
+    <!-- PERTANYAAN 3 -->
+    <section class="card">
+        <div class="number">QUESTION — 03</div>
+        <div class="question">
+            Kalian menganggap Raffasya sebagai apa?
+        </div>
+
+        <div class="options">
+            <label class="option">
+                <input type="radio" name="q3" value="Friend" required>
+                Friend
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q3" value="Best Friend">
+                Best Friend
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q3" value="Enemies">
+                Enemies
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q3" value="Boyfriend">
+                Boyfriend
+            </label>
+        </div>
+    </section>
+
+    <!-- PERTANYAAN 4 -->
+    <section class="card">
+        <div class="number">QUESTION — 04</div>
+        <div class="question">
+            Apakah Raffa dan Syihab admin terbaik adalah orang ganteng?
+        </div>
+
+        <div class="options">
+            <label class="option">
+                <input type="radio" name="q4"
+                value="Jelas gantengg" required>
+                Jelas gantengg
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q4"
+                value="Tidak sama sekali">
+                Tidak sama sekali
+            </label>
+        </div>
+    </section>
+
+    <!-- RATING -->
+    <section class="card">
+        <div class="number">QUESTION — 05</div>
+        <div class="question">
+            Berikan rating 1–10 untuk codingan yang saya buat ini!
+        </div>
+
+        <div class="rating" id="rating">
+            <button type="button" class="rate" data-value="1">1</button>
+            <button type="button" class="rate" data-value="2">2</button>
+            <button type="button" class="rate" data-value="3">3</button>
+            <button type="button" class="rate" data-value="4">4</button>
+            <button type="button" class="rate" data-value="5">5</button>
+            <button type="button" class="rate" data-value="6">6</button>
+            <button type="button" class="rate" data-value="7">7</button>
+            <button type="button" class="rate" data-value="8">8</button>
+            <button type="button" class="rate" data-value="9">9</button>
+            <button type="button" class="rate" data-value="10">10</button>
+        </div>
+
+        <div class="rate-label">
+            <span>Not bad</span>
+            <span>Excellent</span>
+        </div>
+
+        <input type="hidden" name="rating" id="ratingValue">
+    </section>
+
+    <!-- SARAN -->
+    <section class="card">
+        <div class="number">FEEDBACK — 06</div>
+        <div class="question">
+            Tulis kritik dan saran untuk codingan saya!
+        </div>
+
+        <textarea name="feedback"
+        placeholder="Tulis pendapat Anda di sini..."></textarea>
+    </section>
+
+    <button type="submit" class="submit">
+        SUBMIT YOUR ANSWER ↗
+    </button>
+
+    <p class="note">
+        Pastikan semua jawaban sudah benar sebelum mengirim.<br>
+        Jawaban akan diteruskan ke WhatsApp Raffasya.
+    </p>
+
+</form>
+</main>
+
+<footer>
+    © 2026 RAFFASYA WEB — ALL RIGHTS RESERVED
+</footer>
+
+<script>
+const ratingButtons = document.querySelectorAll(".rate");
+const ratingValue = document.getElementById("ratingValue");
+
+ratingButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        ratingButtons.forEach(btn =>
+            btn.classList.remove("active")
+        );
+
+        button.classList.add("active");
+        ratingValue.value = button.dataset.value;
+    });
+});
+
+document.getElementById("survey")
+.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const form = new FormData(this);
+    const rating = ratingValue.value;
+
+    if (!rating) {
+        alert("Silakan pilih rating 1 sampai 10 terlebih dahulu!");
+        return;
+    }
+
+    const message = `
+*RAFFASYA WEB — HASIL SURVEY*
+
+━━━━━━━━━━━━━━━━━━
+
+*1. Perasaan jika Raffa ada di grup:*
+${form.get("q1")}
+
+*2. Apakah merasa terganggu?*
+${form.get("q2")}
+
+*3. Menganggap Raffasya sebagai:*
+${form.get("q3")}
+
+*4. Apakah Raffa dan Syihab ganteng?*
+${form.get("q4")}
+
+*5. Rating codingan:*
+${rating}/10
+
+*6. Kritik dan saran:*
+${form.get("feedback") || "Tidak ada"}
+
+━━━━━━━━━━━━━━━━━━
+Dikirim melalui Raffasya Web.
+`;
+
+    const phone = "62882002089655";
+
+    const url = "https://wa.me/" + phone +
+        "?text=" + encodeURIComponent(message);
+
+    window.open(url, "_blank");
+});
+</script>
+
+</body>
+</html>
+raffzkur ganteng 
